@@ -10,6 +10,12 @@
         "test": "jest --passWithNoTests",
         "typecheck": "tsc --noEmit"
     },
+    "jest": {
+        "testMatch": ["<rootDir>/test/**/*.test.ts"],
+        "transform": {
+            "\\.ts$": ["babel-jest", { "presets": [["@babel/preset-env", { "targets": { "node": "current" } }], "@babel/preset-typescript"] }]
+        }
+    },
     "devDependencies": {
         "@babel/core": "^7.17.9",
         "@babel/preset-env": "^7.16.11",
