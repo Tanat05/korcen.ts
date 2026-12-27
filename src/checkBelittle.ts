@@ -1,3 +1,5 @@
+import { without } from './ordinary'
+
 const SINGLE_CHAR_NORMALIZATION_MAP: Record<string, string> = {
     '𝗌': 's', '𝘴': 's', '𝙨': 's', '𝚜': 's', '𝐬': 's', '𝑠': 's', '𝒔': 's', '𝓈': 's', '𝔰': 's', '𝖘': 's', '𝕤': 's',
     'ｓ': 's', 'ş': 's', 'ⓢ': 's', '⒮': 's', '🅢': 's', '🆂': 's', '🅂': 's', '𝑺': 's', 'ſ': 's', '$': 's', '5': 's', // ſ:s 유지, š, ś, ŝ, ṣ, ṡ, ș, ṥ, ṧ, ṩ는 s 섹션에만 있었음
@@ -140,7 +142,7 @@ export function belittle(text: string | any): boolean {
         return match;
     });
 
-    processedText = processedText.replace(ALL_FP_REGEX, '');
+    processedText = processedText.replace(ALL_FP_REGEX, without);
 
     for (const pattern of allProfanityPatterns) {
         if (processedText.includes(pattern.toLowerCase())) {
