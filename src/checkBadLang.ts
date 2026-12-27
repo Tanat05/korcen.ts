@@ -1,3 +1,5 @@
+import { squeeze, without } from './ordinary'
+
 const SINGLE_CHAR_NORMALIZATION_MAP: Record<string, string> = {
     '𝗌': 's', '𝘴': 's', '𝙨': 's', '𝚜': 's', '𝐬': 's', '𝑠': 's', '𝒔': 's', '𝓈': 's', '𝔰': 's', '𝖘': 's', '𝕤': 's',
     'ｓ': 's', 'ş': 's', 'ⓢ': 's', '⒮': 's', '🅢': 's', '🆂': 's', '🅂': 's', '𝑺': 's', 'ſ': 's', '$': 's', '5': 's', // ſ:s 유지, š, ś, ŝ, ṣ, ṡ, ș, ṥ, ṧ, ṩ는 s 섹션에만 있었음
@@ -303,7 +305,7 @@ export function check(text: string | any): boolean {
         throw new Error('korcen: 확인할 텍스트를 입력해 주세요');
     }
 
-    let processedText: string = text.toLowerCase().replace(/ /gi, '');
+    let processedText: string = squeeze(text);
 
     processedText = processedText.replace(singleCharMapRegex, (match: string): string => {
         const lowerMatch = match.toLowerCase();
@@ -325,7 +327,7 @@ export function check(text: string | any): boolean {
         return match;
     });
 
-    processedText = processedText.replace(ALL_FP_REGEX, '');
+    processedText = processedText.replace(ALL_FP_REGEX, without);
 
     for (const pattern of allProfanityPatterns) {
         if (processedText.includes(pattern.toLowerCase())) {
